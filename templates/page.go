@@ -21,21 +21,21 @@ var PageTpl = `
 <div id="page_center" style="grid-column-start:2;grid-column-end:3;grid-row-start:2;grid-row-end:3;">
 
 {{ if eq .ChartArea "none" }}
-	<div style="widht:auto">
+	<div style="width:auto">
     	{{- range .Charts }} {{ template "base" . }} {{- end }}
 	</div>
 {{ end }}
 
 {{ if eq .ChartArea "center" }}
 	<style> .container {display: flex;justify-content: center;align-items: center;} .item {margin: auto;} </style>
-	<div style="widht:auto">
+	<div style="width:auto">
     	{{- range .Charts }} {{ template "base" . }} {{- end }}
 	</div>
 {{ end }}
 
 {{ if eq .ChartArea "flex" }}
 	<style> .box { justify-content:center; display:flex; flex-wrap:wrap } </style>
-	<div style="widht:auto">
+	<div style="width:auto">
 		<div class="box"> {{- range .Charts }} {{ template "base" . }} {{- end }} </div>
 	</div>
 {{ end }}
