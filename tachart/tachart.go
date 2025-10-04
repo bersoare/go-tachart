@@ -10,6 +10,7 @@ import (
 	"github.com/iamjinlei/go-tachart/charts"
 	"github.com/iamjinlei/go-tachart/components"
 	"github.com/iamjinlei/go-tachart/opts"
+	"github.com/iamjinlei/go-tachart/types"
 )
 
 const (
@@ -343,6 +344,21 @@ func New(cfg Config) *TAChart {
 }
 
 func (c TAChart) GenStatic(cdls []Candle, events []Event, path string) error {
+	page, err := c.GenPage(cdls, events)
+	if err != nil {
+		return err
+	}
+
+	fp, err := os.Create(path)
+	if err != nil {
+		return err
+	}
+	defer fp.Close()
+
+	return page.Render(fp)
+}
+
+func (c TAChart) doChart(cdls []Candle, events []Event) (types.Chart, error) {
 	xAxis := make([]string, 0)
 	klineSeries := []opts.KlineData{}
 	volSeries := []opts.BarData{}
@@ -378,7 +394,7 @@ func (c TAChart) GenStatic(cdls []Candle, events []Event, path string) error {
 		})
 
 		if cdlMap[cdl.Label] != nil {
-			return ErrDuplicateCandleLabel
+			return nil, ErrDuplicateCandleLabel
 		}
 		c := cdl
 		cdlMap[cdl.Label] = &c
@@ -456,11 +472,10 @@ func (c TAChart) GenStatic(cdls []Candle, events []Event, path string) error {
 	chart.Overlap(bar)
 	chart.AddJSFuncs(c.cfg.jsFuncs...)
 
-	fp, err := os.Create(path)
-	if err != nil {
-		return err
-	}
-	defer fp.Close()
+	return chart, nil
+}
+
+func (c TAChart) GenPage(cdls []Candle, events []Event) (*components.Page, error) {
 
 	layout := components.Layout{
 		TemplateColumns: template.CSS(fmt.Sprintf("%vpx %vpx %vpx", c.cfg.layout.leftWidth, c.cfg.layout.chartWidth, c.cfg.layout.rightWidth)),
@@ -477,11 +492,15 @@ func (c TAChart) GenStatic(cdls []Candle, events []Event, path string) error {
 		pageBgColor = "#FFFFFF"
 	}
 
+	chart, err := c.doChart(cdls, events)
+	if err != nil {
+		return nil, err
+	}
+
 	return components.NewPage(c.cfg.assetsHost).
 		SetLayout(layout).
 		SetBackgroundColor(pageBgColor).
-		AddCharts(chart).
-		Render(fp)
+		AddCharts(chart), nil
 }
 
 func px(v int) string {
