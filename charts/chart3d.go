@@ -43,12 +43,12 @@ func (c *Chart3D) initChart3D() {
 	c.has3DAxis = true
 }
 
-func (c *Chart3D) addSeries(chartType, name string, data []opts.Chart3DData, options ...SeriesOpts) {
+func (c *Chart3D) addSeries(chartType types.ChartType, name string, data []opts.Chart3DData, options ...SeriesOpts) {
 	series := SingleSeries{
 		Name:        name,
 		Type:        chartType,
 		Data:        data,
-		CoordSystem: types.ChartCartesian3D,
+		CoordSystem: string(types.ChartCartesian3D),
 	}
 	series.configureSeriesOpts(options...)
 	c.MultiSeries = append(c.MultiSeries, series)

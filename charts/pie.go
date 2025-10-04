@@ -12,7 +12,7 @@ type Pie struct {
 }
 
 // Type returns the chart type.
-func (Pie) Type() string { return types.ChartPie }
+func (Pie) Type() types.ChartType { return types.ChartPie }
 
 // NewPie creates a new pie chart.
 func NewPie() *Pie {

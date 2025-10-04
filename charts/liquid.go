@@ -12,7 +12,7 @@ type Liquid struct {
 }
 
 // Type returns the chart type.
-func (Liquid) Type() string { return types.ChartLiquid }
+func (Liquid) Type() types.ChartType { return types.ChartLiquid }
 
 // NewLiquid creates a new liquid chart.
 func NewLiquid() *Liquid {

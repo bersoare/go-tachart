@@ -1,11 +1,14 @@
 package charts
 
-import "github.com/iamjinlei/go-tachart/opts"
+import (
+	"github.com/iamjinlei/go-tachart/opts"
+	"github.com/iamjinlei/go-tachart/types"
+)
 
 type SingleSeries struct {
-	Name   string `json:"name,omitempty"`
-	Type   string `json:"type,omitempty"`
-	ZLevel int    `json:"zlevel,omitempty"`
+	Name   string          `json:"name,omitempty"`
+	Type   types.ChartType `json:"type,omitempty"`
+	ZLevel int             `json:"zlevel,omitempty"`
 
 	// Rectangular charts
 	Stack      string `json:"stack,omitempty"`
@@ -390,7 +393,9 @@ type MultiSeries []SingleSeries
 // SetSeriesOptions sets options for all the series.
 // Previous options will be overwrote every time hence setting them on the `AddSeries` if you want
 // to customize each series individually
-// 															 here -> ↓ <-
+//
+//	here -> ↓ <-
+//
 // func (c *Bar) AddSeries(name string, data []opts.BarData, options ...SeriesOpts)
 func (ms *MultiSeries) SetSeriesOptions(opts ...SeriesOpts) {
 	s := *ms

@@ -12,7 +12,7 @@ type Radar struct {
 }
 
 // Type returns the chart type.
-func (Radar) Type() string { return types.ChartRadar }
+func (Radar) Type() types.ChartType { return types.ChartRadar }
 
 // NewRadar creates a new radar chart.
 func NewRadar() *Radar {

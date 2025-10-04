@@ -12,7 +12,7 @@ type Parallel struct {
 }
 
 // Type returns the chart type.
-func (Parallel) Type() string { return types.ChartParallel }
+func (Parallel) Type() types.ChartType { return types.ChartParallel }
 
 // NewParallel creates a new parallel instance.
 func NewParallel() *Parallel {
